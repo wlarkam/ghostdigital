@@ -9,7 +9,7 @@
 <meta name="robots" content="index,follow" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Epilogue:wght@300..800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&family=Epilogue:wght@400&display=swap" rel="stylesheet" />
 <style>
 /* ==========================================================================
    THE RESTORATION MAP — Wholesome Empire YYC (design concept B)
@@ -277,6 +277,164 @@ button{font-family:inherit}
 .rm-hidden{ display:none!important; }
 .rm-spin{ display:inline-block; width:14px;height:14px; border:2px solid rgba(246,243,238,.35); border-top-color:var(--rm-white); border-radius:50%; animation:rm-spin .7s linear infinite; }
 @keyframes rm-spin{ to{ transform:rotate(360deg) } }
+
+/* ==========================================================================
+   SITE MATCH — wholesomeempireyyc.com + training.wholesomeempireyyc.com
+   (Nov 2026 redesign). Manrope, light two-tone headlines, sage palette,
+   rounded panels, pill buttons with an arrow disc. Overrides the rules above.
+   ========================================================================== */
+:root{
+  --rm-bg:#F8F9F5; --rm-surface:#FFFFFF; --rm-white:#FFFFFF;
+  --rm-charcoal:#111311; --rm-ink:#111311; --rm-olive:#404A3D; --rm-clay:#5F7568;
+  --rm-green:#4C625C; --rm-forest:#2F3D39; --rm-soft:#75897C; --rm-label:#617267;
+  --rm-muted:#56625D; --rm-quiet:#8A968F; --rm-deep:#354642;
+  --rm-panel:#F2F5EF; --rm-mist:#E9EEE5; --rm-sage:#EEF2EB; --rm-panel-line:#DFE8DE; --rm-pill-line:#CAD5CA;
+  --rm-line:rgba(17,19,17,.09); --rm-line-2:rgba(17,19,17,.18); --rm-line-dark:rgba(17,19,17,.08);
+  --rm-fdisplay:"Manrope",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --rm-fbody:var(--rm-fdisplay); --rm-flabel:var(--rm-fdisplay); --rm-fmono:var(--rm-fdisplay);
+}
+body{ font-weight:400; font-size:17.5px; line-height:1.65; color:var(--rm-charcoal); }
+#rm-contours, .rm-pathcard__lines, .rm-report__lines{ display:none; }
+
+/* header + progress */
+.rm-head{ background:rgba(248,249,245,.92); border-bottom:1px solid var(--rm-line); }
+.rm-head__in{ padding:16px 28px; }
+.rm-brand{ flex-direction:column; align-items:flex-start; gap:7px; font-weight:400; letter-spacing:normal; text-transform:none; color:var(--rm-charcoal); }
+.rm-brand__name{ font-family:"Epilogue",var(--rm-fdisplay); font-size:16px; line-height:1; letter-spacing:-.01em; }
+.rm-brand__sub{ font-size:8.5px; line-height:1; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--rm-label); }
+.rm-head__meta{ font-weight:400; font-size:13px; letter-spacing:normal; text-transform:none; color:var(--rm-label); }
+.rm-strip{ background:transparent; }
+.rm-step{ font-weight:500; font-size:13px; letter-spacing:normal; color:rgba(17,19,17,.4); }
+.rm-step.is-active{ color:var(--rm-charcoal); }
+.rm-step.is-done, .rm-step .tick{ color:var(--rm-green); }
+.rm-step.is-active .rm-step__dot{ background:var(--rm-green); }
+
+/* type */
+.rm-kicker, .rm-eyebrow{ font-family:var(--rm-fdisplay); font-weight:500; font-size:11.5px; line-height:1.4; letter-spacing:.16em; text-transform:uppercase; color:var(--rm-label); margin:0 0 20px; }
+.rm-h1{ font-weight:400; font-size:clamp(40px,6vw,62px); line-height:1.04; letter-spacing:-.06em; text-transform:none; color:var(--rm-charcoal); margin:0 0 24px; }
+.rm-soft{ font-weight:300; color:var(--rm-soft); }
+.rm-h2{ font-weight:400; font-size:clamp(26px,3.6vw,38px); line-height:1.12; letter-spacing:-.045em; color:var(--rm-charcoal); margin:0 0 22px; }
+.rm-sub{ color:var(--rm-muted); font-size:17px; line-height:1.75; max-width:42ch; }
+.rm-help{ font-weight:400; font-size:15px; letter-spacing:normal; color:var(--rm-muted); }
+.rm-privacy{ font-weight:500; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--rm-label); }
+.rm-privacy__dot{ width:5px; height:5px; border-radius:50%; background:var(--rm-soft); flex:none; }
+
+/* buttons: pill, sentence case; primary carries the arrow disc */
+.rm-btn{ font-weight:500; font-size:15px; letter-spacing:-.005em; text-transform:none; border-radius:999px; padding:15px 26px; border:1px solid var(--rm-pill-line); background:var(--rm-surface); color:var(--rm-forest); }
+.rm-btn:hover{ background:var(--rm-sage); }
+.rm-btn--olive{ background:var(--rm-green); border-color:var(--rm-green); color:#fff; padding:9px 9px 9px 26px; gap:14px; box-shadow:0 4px 12px rgba(83,109,89,.12); }
+.rm-btn--olive::after{ content:"→"; display:inline-flex; align-items:center; justify-content:center; flex:none; width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,.38); font-size:15px; }
+.rm-btn--olive:hover{ background:#43574F; }
+.rm-btn--olive.rm-btn--full{ justify-content:space-between; }
+.rm-btn--ghostlight{ background:transparent; color:#fff; border-color:rgba(255,255,255,.35); }
+.rm-btn--ghostlight:hover{ background:rgba(255,255,255,.08); border-color:#fff; }
+
+/* welcome file card */
+.rm-filecard{ border-radius:28px; background:var(--rm-panel); border:1px solid var(--rm-panel-line); box-shadow:none; padding:28px; }
+.rm-filecard__tag{ font-weight:500; font-size:10.5px; letter-spacing:.16em; color:var(--rm-label); }
+.rm-filerow{ font-weight:400; font-size:12.5px; letter-spacing:.08em; border-color:rgba(17,19,17,.07); }
+.rm-filerow>span:first-child{ color:var(--rm-quiet); }
+.rm-filerow>span:last-child{ color:var(--rm-deep); }
+.rm-filestamp{ border-radius:999px; border:1px solid var(--rm-pill-line); background:#fff; color:var(--rm-green); font-weight:500; font-size:10.5px; letter-spacing:.14em; padding:7px 14px; }
+
+/* answer cards */
+.rm-pathcard{ border-radius:20px; border:1px solid var(--rm-panel-line); background:#fff; padding:22px 24px; }
+.rm-pathcard:hover{ border-color:#A9BBAE; box-shadow:0 14px 30px -24px rgba(47,61,57,.35); }
+.rm-pathcard:focus-visible{ outline-color:var(--rm-green); }
+.rm-pathcard.is-selected{ background:var(--rm-sage); border-color:var(--rm-green); box-shadow:inset 0 0 0 1px var(--rm-green); }
+.rm-pathcard__t{ font-weight:500; font-size:18.5px; line-height:1.35; letter-spacing:-.015em; color:var(--rm-charcoal); }
+.rm-pathcard__d{ font-size:15px; color:var(--rm-muted); }
+.rm-stamp{ border-radius:999px; border:1px solid #A9BBAE; background:#fff; color:var(--rm-green); font-weight:500; font-size:10px; letter-spacing:.12em; padding:4px 10px; transform:scale(.8); }
+.rm-pathcard.is-selected .rm-stamp{ transform:none; }
+.rm-multibox{ border-radius:7px; border-color:var(--rm-pill-line); }
+.rm-pathcard--multi.is-selected .rm-multibox{ background:var(--rm-green); border-color:var(--rm-green); }
+.rm-vt-lab{ font-weight:500; color:var(--rm-deep); }
+.rm-vt-node:hover .rm-vt-dot, .rm-vt-node.is-selected .rm-vt-dot{ border-color:var(--rm-green); }
+.rm-vt-node.is-selected .rm-vt-dot{ background:var(--rm-green); }
+.rm-vt-node:hover .rm-vt-lab, .rm-vt-node.is-selected .rm-vt-lab{ color:var(--rm-green); }
+
+/* map so far */
+.rm-map{ border-radius:24px; border:1px solid var(--rm-panel-line); background:var(--rm-panel); }
+.rm-map>summary{ font-weight:500; font-size:11px; letter-spacing:.16em; color:var(--rm-label); border-color:var(--rm-panel-line); }
+.rm-maprow{ border-color:rgba(17,19,17,.07); }
+.rm-maprow__k{ font-weight:500; font-size:10.5px; letter-spacing:.14em; color:var(--rm-quiet); }
+.rm-maprow__v{ color:var(--rm-charcoal); }
+.rm-maprow__v.olive{ color:var(--rm-green); font-weight:500; }
+
+/* contact + pickers */
+.rm-label{ font-weight:500; font-size:11.5px; letter-spacing:.14em; color:var(--rm-label); }
+.rm-input, .rm-when__year{ border-radius:14px; border:1px solid var(--rm-pill-line); background-color:#fff; font-size:17px; }
+.rm-input:focus, .rm-when__year:focus{ border-color:var(--rm-green); box-shadow:0 0 0 3px rgba(76,98,92,.12); }
+.rm-check input{ accent-color:var(--rm-green); }
+.rm-check span{ font-size:14.5px; color:var(--rm-muted); }
+.rm-err{ color:#B4533C; }
+.rm-when__or{ font-weight:500; font-size:11px; letter-spacing:.16em; color:var(--rm-quiet); }
+.rm-building__t{ font-weight:500; font-size:11.5px; letter-spacing:.16em; color:var(--rm-label); }
+.rm-building__step{ font-weight:400; letter-spacing:-.02em; color:rgba(17,19,17,.28); }
+.rm-building__step.is-on{ color:var(--rm-charcoal); }
+.rm-building__step .tick{ color:var(--rm-soft); }
+
+/* report */
+.rm-report{ border-radius:28px; border:1px solid var(--rm-panel-line); box-shadow:0 30px 70px -50px rgba(47,61,57,.35); }
+.rm-report__head{ background:var(--rm-mist); border-color:var(--rm-panel-line); padding:36px 38px; }
+.rm-report__ey{ font-weight:500; font-size:11px; letter-spacing:.16em; color:var(--rm-label); }
+.rm-report__ttl{ font-weight:400; font-size:clamp(34px,5vw,50px); line-height:1.04; letter-spacing:-.055em; color:var(--rm-charcoal); margin:12px 0 16px; }
+.rm-report__sub{ color:var(--rm-muted); font-size:16.5px; }
+.rm-report__id{ font-weight:500; font-size:10.5px; letter-spacing:.14em; color:var(--rm-quiet); }
+.rm-report__id b{ color:var(--rm-deep); font-weight:600; }
+.rm-report__body{ padding:30px 38px 38px; }
+.rm-block{ border-color:rgba(17,19,17,.08); padding:28px 0; }
+.rm-mono{ font-weight:500; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--rm-label); }
+.rm-mono b{ color:var(--rm-deep); font-weight:600; }
+.rm-sectitle, .rm-fear .rm-sectitle{ font-weight:400; font-size:clamp(22px,2.8vw,28px); line-height:1.2; letter-spacing:-.035em; color:var(--rm-olive); }
+.rm-path{ font-weight:400; font-size:clamp(24px,3.4vw,32px); line-height:1.15; letter-spacing:-.04em; color:var(--rm-charcoal); }
+.rm-body{ color:var(--rm-muted); font-size:17px; line-height:1.72; }
+.rm-body b{ color:var(--rm-charcoal); font-weight:600; }
+.rm-badge{ border-radius:999px; font-weight:500; font-size:11px; letter-spacing:.12em; }
+.rm-checkgrid li, .rm-prep li, .rm-qs li{ color:var(--rm-deep); }
+.rm-checkgrid li::before, .rm-qs li::before{ color:var(--rm-soft); }
+.rm-prep li::before{ border-radius:5px; border-color:var(--rm-soft); }
+.rm-track__bar{ height:6px; border-radius:999px; background:#E2E8DF; }
+.rm-track__s.is-done .rm-track__bar{ background:#A9BBAE; opacity:1; }
+.rm-track__s.is-now .rm-track__bar{ background:var(--rm-green); }
+.rm-track__lab{ font-weight:500; color:#9AA59F; }
+.rm-track__s.is-done .rm-track__lab{ color:var(--rm-label); }
+.rm-track__s.is-now .rm-track__lab{ color:var(--rm-charcoal); font-weight:600; }
+.rm-track__here{ font-weight:500; color:var(--rm-clay); }
+.rm-ready__stage{ font-weight:400; font-size:clamp(24px,3.4vw,32px); letter-spacing:-.04em; color:var(--rm-charcoal); }
+.rm-forward{ border:1px solid var(--rm-panel-line); border-radius:18px; background:var(--rm-panel); padding:18px 22px; }
+.rm-forward__k{ font-weight:500; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--rm-label); margin:0 0 6px; }
+.rm-forward__v{ color:var(--rm-charcoal); font-size:17px; }
+.rm-plan::before{ background:var(--rm-panel-line); }
+.rm-plan__dot{ border-color:#A9BBAE; }
+.rm-plan__s.is-next .rm-plan__dot{ background:var(--rm-green); border-color:var(--rm-green); box-shadow:0 0 0 5px rgba(76,98,92,.14); }
+.rm-plan__t{ font-weight:500; font-size:18.5px; letter-spacing:-.02em; color:var(--rm-charcoal); }
+.rm-plan__tag{ display:inline-block; margin-left:10px; padding:3px 10px; border-radius:999px; background:var(--rm-sage); color:var(--rm-green); font-weight:500; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; vertical-align:2px; }
+.rm-plan__d{ color:var(--rm-muted); font-size:16px; }
+.rm-fear{ border-radius:20px; background:var(--rm-mist); }
+.rm-fear p{ color:var(--rm-deep); }
+.rm-ba img{ border-radius:18px; border-color:var(--rm-panel-line); }
+.rm-ba__cap{ font-weight:500; font-size:11px; letter-spacing:.14em; color:var(--rm-label); }
+.rm-ba__note{ color:var(--rm-quiet); }
+.rm-next{ background:var(--rm-forest); border-radius:28px; padding:30px; }
+.rm-next .rm-mono{ color:rgba(255,255,255,.55); }
+.rm-next .rm-mono b{ color:#fff; }
+.rm-next__h{ font-weight:400; font-size:26px; letter-spacing:-.035em; color:#fff; }
+.rm-next__d{ color:rgba(255,255,255,.72); }
+.rm-days__num{ font-weight:300; letter-spacing:-.06em; color:var(--rm-charcoal); }
+.rm-days__unit{ font-weight:500; font-size:11.5px; letter-spacing:.2em; color:var(--rm-label); }
+.rm-disc{ border-left:0; border-radius:14px; background:var(--rm-bg); padding:14px 18px; font-size:13.5px; color:var(--rm-muted); }
+.rm-foot{ font-weight:500; font-size:10.5px; letter-spacing:.14em; color:var(--rm-quiet); border-color:rgba(17,19,17,.08); }
+
+@media(max-width:640px){
+  .rm-btn{ font-size:15px; letter-spacing:-.005em; padding:14px 22px; }
+  .rm-btn--olive{ padding:8px 8px 8px 22px; }
+  .rm-next{ padding:24px 18px; }
+  .rm-next .rm-btn{ letter-spacing:-.005em; padding:14px 18px; }
+  .rm-report__head{ padding:28px 22px; }
+  .rm-report__body{ padding:24px 22px 30px; }
+}
+@media(max-width:520px){ .rm-plan__tag{ margin:6px 0 0; } }
 </style>
 </head>
 <body>
@@ -284,8 +442,8 @@ button{font-family:inherit}
 
 <header class="rm-head">
   <div class="rm-head__in">
-    <a class="rm-brand" href="https://www.wholesomeempireyyc.com"><span class="dot"></span>Wholesome Empire<span class="rm-brand__tag">The Art of Healing</span></a>
-    <span class="rm-head__meta">Private Treatment Path Assessment</span>
+    <a class="rm-brand" href="https://www.wholesomeempireyyc.com"><span class="rm-brand__name">Wholesome<br>Empire</span><span class="rm-brand__sub">The Art of Healing · Calgary</span></a>
+    <span class="rm-head__meta">Private treatment assessment</span>
   </div>
 </header>
 
@@ -506,11 +664,11 @@ function showWelcome() {
   const el = paint(`
     <div class="rm-welcome">
       <div>
-        <p class="rm-kicker">The Restoration Map</p>
-        <h1 class="rm-h1">Your treatment plan in 2 minutes</h1>
+        <p class="rm-kicker">The Restoration Map · Calgary</p>
+        <h1 class="rm-h1">Your treatment plan<br><span class="rm-soft">in 2 minutes.</span></h1>
         <p class="rm-sub">Map your starting point for scar revision, camouflage, scalp micropigmentation, or brows, before you ever book.</p>
-        <button class="rm-btn rm-btn--olive" id="start">Start My Private Assessment</button>
-        <p class="rm-privacy">⬤ Private · about 2 minutes · no pressure to book</p>
+        <button class="rm-btn rm-btn--olive" id="start">Start my private assessment</button>
+        <p class="rm-privacy"><span class="rm-privacy__dot"></span>Private · about 2 minutes · no pressure to book</p>
       </div>
       <div class="rm-filecard">
         <div class="rm-filecard__top">
@@ -692,7 +850,7 @@ function showContact() {
     <div class="rm-field"><label class="rm-label" for="ph">Phone (optional)</label><input class="rm-input" id="ph" type="tel" inputmode="tel" autocomplete="tel"></div>
     <label class="rm-check"><input type="checkbox" id="consent"><span>I understand this is general guidance and agree to be contacted about my inquiry. My answers and contact details are sent to Wholesome Empire YYC so they can follow up, and they will not rent, spam or sell my information.</span></label>
     <p class="rm-err" id="err"></p>
-    <button class="rm-btn rm-btn--olive rm-btn--full" id="open">Build My Treatment Map</button>
+    <button class="rm-btn rm-btn--olive rm-btn--full" id="open">Build my treatment map</button>
     <p class="rm-help" style="margin-top:16px">Private, and only used to follow up on your inquiry</p>`);
   const $err = el.querySelector('#err');
   el.querySelector('#open').addEventListener('click', async e => {
@@ -774,7 +932,7 @@ function showReport(computed, name) {
     <div class="rm-report rm-stagger">
       <div class="rm-report__head">
         <p class="rm-report__ey">Wholesome Empire · Private File</p>
-        <h1 class="rm-report__ttl">Your Restoration<br>Path Map</h1>
+        <h1 class="rm-report__ttl">Your restoration<br><span class="rm-soft">path map.</span></h1>
         <p class="rm-report__sub">A private starting point for understanding your options before booking.</p>
         <div class="rm-report__ids">
           <span class="rm-report__id">Prepared for / <b>${esc(name || 'You')}</b></span>
@@ -852,7 +1010,7 @@ function showReport(computed, name) {
         <div class="rm-block rm-endcta">
           <p class="rm-sectitle">Talk it through with the clinic</p>
           <p class="rm-body">A free virtual consult is private, and there's no pressure to book treatment.</p>
-          <a class="rm-btn rm-btn--olive" href="${consultUrl(computed.branch)}"${extAttr(consultUrl(computed.branch))}>Book a Free Virtual Consult</a>
+          <a class="rm-btn rm-btn--olive" href="${consultUrl(computed.branch)}"${extAttr(consultUrl(computed.branch))}>Book a free virtual consult</a>
         </div>
         <p class="rm-disc">${esc(DISCLAIMER)}</p>
       </div>

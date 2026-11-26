@@ -402,11 +402,11 @@ export const REPORT = {
 
   // Next-step CTA copy, keyed by the recommended step id.
   nextStep: {
-    consult_phone: { primary: 'Book a Free Virtual Consult', note: 'A short, no-pressure conversation about your options.' },
-    photo_review: { primary: 'Start With a Photo Review', note: 'Send a few clear photos so the clinic can guide your next step.' },
-    consult_brow: { primary: 'Book a Brow Consultation', note: 'A quick conversation to plan shape, style, and finish.' },
-    wait_prepare: { primary: 'Book a Free Virtual Consult', note: 'Plan ahead now, and start treatment once the area has settled.' },
-    learn_more: { primary: 'Learn More First', note: 'A little context before you decide anything.' },
+    consult_phone: { primary: 'Book a free virtual consult', note: 'A short, no-pressure conversation about your options.' },
+    photo_review: { primary: 'Start with a photo review', note: 'Send a few clear photos so the clinic can guide your next step.' },
+    consult_brow: { primary: 'Book a brow consultation', note: 'A quick conversation to plan shape, style, and finish.' },
+    wait_prepare: { primary: 'Book a free virtual consult', note: 'Plan ahead now, and start treatment once the area has settled.' },
+    learn_more: { primary: 'Learn more first', note: 'A little context before you decide anything.' },
   },
 };
 
