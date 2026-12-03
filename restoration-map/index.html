@@ -848,10 +848,11 @@ function showContact() {
     <div class="rm-field"><label class="rm-label" for="fn">First name</label><input class="rm-input" id="fn" type="text" autocomplete="given-name"></div>
     <div class="rm-field"><label class="rm-label" for="em">Email</label><input class="rm-input" id="em" type="email" inputmode="email" autocomplete="email"></div>
     <div class="rm-field"><label class="rm-label" for="ph">Phone (optional)</label><input class="rm-input" id="ph" type="tel" inputmode="tel" autocomplete="tel"></div>
-    <label class="rm-check"><input type="checkbox" id="consent"><span>I understand this is general guidance and agree to be contacted about my inquiry. My answers and contact details are sent to Wholesome Empire YYC so they can follow up, and they will not rent, spam or sell my information.</span></label>
+    <label class="rm-check"><input type="checkbox" id="consent"><span>I understand this is general guidance and agree to be contacted about my inquiry. My answers and contact details are sent to Wholesome Empire YYC so they can email my results and follow up, and they will not rent, spam or sell my information.</span></label>
+    <label class="rm-check"><input type="checkbox" id="updates"><span>Also email me occasional news and offers from Wholesome Empire. Optional, and I can unsubscribe any time.</span></label>
     <p class="rm-err" id="err"></p>
     <button class="rm-btn rm-btn--olive rm-btn--full" id="open">Build my treatment map</button>
-    <p class="rm-help" style="margin-top:16px">Private, and only used to follow up on your inquiry</p>`);
+    <p class="rm-help" style="margin-top:16px">Your details stay private to Wholesome Empire</p>`);
   const $err = el.querySelector('#err');
   el.querySelector('#open').addEventListener('click', async e => {
     const first = el.querySelector('#fn').value.trim();
@@ -863,7 +864,7 @@ function showContact() {
     e.currentTarget.disabled = true; e.currentTarget.innerHTML = '<span class="rm-spin"></span> Building…';
     const computed = assess(answers, { name: first });
     try { const r = await fetch('/api/wholesome-submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session_id: sessionId, responses: answers, computed: { ...computed, design: 'restoration_map', path_id: pathId }, referrer, utm_source: utmSource }) }); if (r.ok) { const j = await r.json(); submissionId = j.id; sessionId = j.session_id || sessionId; } } catch (_) {}
-    try { await fetch('/api/wholesome-contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ submission_id: submissionId, first_name: first, email, phone, opt_in_sms: false, lead: leadSummary(computed) }) }); } catch (_) {}
+    try { await fetch('/api/wholesome-contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ submission_id: submissionId, first_name: first, email, phone, opt_in_sms: false, email_updates: el.querySelector('#updates').checked, lead: leadSummary(computed) }) }); } catch (_) {}
     track('completed', { path: computed.bestFitPath, stage: computed.readinessStage });
     showBuilding(computed, first);
   });
@@ -879,6 +880,7 @@ function leadSummary(computed) {
     return [s?.question || k.replace(/_/g, ' '), lab];
   });
   return {
+    branch: computed.branch,
     path: computed.bestFitPath,
     stage: computed.readinessStage,
     path_id: pathId,

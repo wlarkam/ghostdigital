@@ -214,7 +214,7 @@ function internalSummary(name, branch, a, route, stage, nextStepId, flags) {
   if (timeline) parts.push(`Timing: ${timeline}.`);
   parts.push(`Readiness stage: ${stage.toLowerCase()}.`);
   const nextText = {
-    consult_phone: 'offer a free phone consult',
+    consult_phone: 'offer a free virtual consult',
     consult_brow: 'offer a brow consultation',
     photo_review: 'ask for clear natural-light photos before consult',
     wait_prepare: 'send prep guidance and follow up later',
